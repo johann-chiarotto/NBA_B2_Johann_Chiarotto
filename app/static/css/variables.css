@@ -1,0 +1,32 @@
+/* ============================================================
+   VARIABLES.CSS
+   NBA Stats Explorer — Projet Compensatoire B2 - Ynov Basket
+   Thème : "parquet & tableau de score"
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root {
+  /* --- Couleurs --- */
+  --court-navy: #10203A;        
+  --court-navy-light: #1B3358;   
+  --parquet-orange: #E8631B;     
+  --parquet-orange-dark: #C24F12;
+  --scoreboard-gold: #F4B400;
+  --court-green: #1B8A6B;
+  --cream: #F6F1E7;
+  --cream-dark: #EDE4D3;
+  --ink: #1B1B1B;
+  --muted: #6B7280;
+  --danger: #D64545;
+
+  /* --- Typographies --- */
+  --font-display: 'Oswald', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* --- Formes & ombres --- */
+  --radius: 14px;
+  --shadow-soft: 0 4px 14px rgba(16, 32, 58, 0.08);
+  --shadow-hover: 0 10px 28px rgba(16, 32, 58, 0.16);
+}

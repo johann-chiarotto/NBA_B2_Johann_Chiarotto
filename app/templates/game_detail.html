@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{{ url_for('games') }}" class="btn btn-secondary mb-3">&larr; Retour aux matchs</a>
+
+{% if g and g.home_team and g.visitor_team %}
+<div class="card shadow mb-4">
+    <div class="card-body text-center">
+        <h2>Informations du match</h2>
+        <p><strong>Date :</strong> {{ g.date | formatdate }}</p>
+        <p><strong>Saison :</strong> {{ g.season }}</p>
+        <p><strong>Score :</strong> {{ g.home_team_score }} - {{ g.visitor_team_score }}</p>
+        <p><strong>Statut :</strong> {{ g.status }}</p>
+    </div>
+</div>
+<h4>Équipes qui s'affrontent :</h4>
+<div class="row">
+    <div class="col-md-6 mb-3">
+        <a href="{{ url_for('team_detail', team_id=g.home_team.id) }}" class="text-decoration-none text-dark">
+            <div class="card border-success shadow-sm">
+                <div class="card-header bg-success text-white">Équipe Domicile</div>
+                <div class="card-body text-center">
+                    <h5>{{ g.home_team.full_name }}</h5>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-6 mb-3">
+        <a href="{{ url_for('team_detail', team_id=g.visitor_team.id) }}" class="text-decoration-none text-dark">
+            <div class="card border-success shadow-sm">
+                <div class="card-header bg-success text-white">Équipe Visiteur</div>
+                <div class="card-body text-center">
+                    <h5>{{ g.visitor_team.full_name }}</h5>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-warning text-center shadow-sm">
+    <h4>Données indisponibles</h4>
+    <p>Les informations de ce match n'ont pas pu être chargées (limite d'API atteinte ou match introuvable). Veuillez patienter une petite minute et rafraîchir la page.</p>
+</div>
+{% endif %}
+{% endblock %}

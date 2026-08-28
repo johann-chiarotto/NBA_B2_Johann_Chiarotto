@@ -1,0 +1,188 @@
+/* ============================================================
+   STYLE.CSS
+   NBA Stats Explorer — feuille de style principale
+   S'appuie sur variables.css (importé ci-dessous)
+   ============================================================ */
+
+@import url('variables.css');
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--cream) !important;
+  color: var(--ink);
+  background-image: radial-gradient(circle at 50% -10%, rgba(232, 99, 27, 0.06), transparent 60%);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+  color: var(--court-navy);
+}
+
+h2 {
+  position: relative;
+  padding-bottom: .6rem;
+  margin-bottom: 1.4rem;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 64px;
+  height: 3px;
+  background-image: linear-gradient(90deg, var(--parquet-orange) 0 8px, transparent 8px 14px);
+  background-size: 14px 3px;
+}
+
+/* ---------------- NAVBAR ---------------- */
+.navbar.bg-dark {
+  background: linear-gradient(180deg, var(--court-navy) 0%, var(--court-navy-light) 100%) !important;
+  border-bottom: 3px solid var(--parquet-orange);
+}
+.navbar-brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: .03em;
+  font-size: 1.4rem;
+}
+.navbar .nav-link {
+  position: relative;
+  font-weight: 500;
+  transition: color .2s ease;
+}
+.navbar .nav-link:hover { color: var(--scoreboard-gold) !important; }
+.navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -2px;
+  width: 0; height: 2px;
+  background: var(--parquet-orange);
+  transition: width .2s ease;
+}
+.navbar .nav-link:hover::after { width: 100%; }
+.navbar .btn-outline-light {
+  border-color: var(--parquet-orange);
+  font-weight: 500;
+}
+.navbar .btn-outline-light:hover {
+  background: var(--parquet-orange);
+  border-color: var(--parquet-orange);
+}
+
+/* ---------------- HERO (page d'accueil) ---------------- */
+/* Nécessite la classe "hero-banner" sur le bloc de vitrine.html, voir message */
+.hero-banner {
+  background: linear-gradient(135deg, var(--court-navy) 0%, var(--parquet-orange-dark) 100%) !important;
+  position: relative;
+  overflow: hidden;
+}
+.hero-banner::before {
+  content: "";
+  position: absolute;
+  right: -60px; top: 50%;
+  transform: translateY(-50%);
+  width: 280px; height: 280px;
+  border: 3px solid rgba(255, 255, 255, .12);
+  border-radius: 50%;
+}
+.hero-banner h1 { color: #fff; text-transform: uppercase; }
+.hero-banner p, .hero-banner .text-light { color: rgba(255, 255, 255, .85) !important; }
+
+/* ---------------- CARDS ---------------- */
+.card {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  border-width: 2px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+a:hover { text-decoration: none; }
+
+.card.border-primary { border-color: var(--parquet-orange) !important; }
+.card.border-success { border-color: var(--court-green) !important; }
+.card.border-warning { border-color: var(--scoreboard-gold) !important; }
+
+.card-header.bg-success { background-color: var(--court-green) !important; }
+
+.card-title, .card h5, .card h6 {
+  font-family: var(--font-display);
+  color: var(--court-navy);
+}
+
+/* ---------------- BUTTONS ---------------- */
+.btn {
+  border-radius: 8px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  transition: all .2s ease;
+}
+.btn-primary {
+  background-color: var(--parquet-orange);
+  border-color: var(--parquet-orange);
+}
+.btn-primary:hover {
+  background-color: var(--parquet-orange-dark);
+  border-color: var(--parquet-orange-dark);
+  transform: translateY(-2px);
+}
+.btn-secondary {
+  background-color: var(--court-navy);
+  border-color: var(--court-navy);
+}
+.btn-secondary:hover {
+  background-color: var(--court-navy-light);
+  border-color: var(--court-navy-light);
+}
+.btn-light:hover { background-color: var(--cream-dark); }
+.btn-outline-light:hover { transform: translateY(-2px); }
+
+/* ---------------- DATES / SCORES (style scoreboard) ---------------- */
+.text-muted { font-family: var(--font-mono); font-size: .85rem; }
+.card-body p strong { color: var(--court-navy); }
+
+/* ---------------- ALERTS ---------------- */
+.alert-info {
+  border-left: 4px solid var(--parquet-orange);
+  background: #FFF3EA;
+  color: var(--court-navy);
+  border-radius: 8px;
+}
+.alert-warning {
+  border-left: 4px solid var(--scoreboard-gold);
+  border-radius: 8px;
+}
+
+/* ---------------- FORMS (login / register) ---------------- */
+.form-control {
+  border-radius: 8px;
+  border: 1.5px solid var(--cream-dark);
+  padding: .6rem .9rem;
+}
+.form-control:focus {
+  border-color: var(--parquet-orange);
+  box-shadow: 0 0 0 3px rgba(232, 99, 27, .15);
+}
+.card.shadow { border-radius: var(--radius); }
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 768px) {
+  .hero-banner::before { display: none; }
+  .display-5 { font-size: 2rem; }
+}
+
+/* ---------------- ACCESSIBILITÉ ---------------- */
+a:focus-visible, button:focus-visible, .btn:focus-visible {
+  outline: 3px solid var(--scoreboard-gold);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

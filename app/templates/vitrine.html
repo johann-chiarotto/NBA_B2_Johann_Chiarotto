@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="hero-banner p-5 mb-5 text-white rounded-3 shadow-lg">
+        <div class="container-fluid py-3">
+        <h1 class="display-5 fw-bold mb-3">Bienvenue sur NBA Stats Explorer</h1>
+        <p class="col-md-10 fs-5">
+            Ce portail analytique a été développé dans le cadre du <strong>Projet Compensatoire B2 - Ynov Basket</strong>. 
+            Il exploite les données de l'API <em>BallDontLie</em> pour vous offrir un accès complet 
+            aux statistiques de la <strong>NBA</strong>.
+        </p>
+        <p class="mb-4 text-light">
+            Découvrez les profils de vos joueurs préférés, analysez les performances des franchises et revivez les matchs de légende.
+        </p>
+        <div class="d-flex gap-3 flex-wrap">
+            <a href="{{ url_for('players') }}" class="btn btn-primary btn-lg px-4 shadow-sm">
+                🏃‍♂️ Voir les Joueurs
+            </a>
+            <a href="{{ url_for('teams') }}" class="btn btn-light btn-lg px-4 fw-bold text-primary shadow-sm">
+                🏀 Explorer les Équipes
+            </a>
+            <a href="{{ url_for('games') }}" class="btn btn-outline-light btn-lg px-4 shadow-sm">
+                📅 Voir les Matchs
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

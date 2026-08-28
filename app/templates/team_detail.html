@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{{ url_for('teams') }}" class="btn btn-secondary mb-3">&larr; Retour aux équipes</a>
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <h2>Informations de l'équipe</h2>
+        <p><strong>Nom complet :</strong> {{ t.full_name }}</p>
+        <p><strong>Abréviation :</strong> {{ t.abbreviation }}</p>
+        <p><strong>Ville :</strong> {{ t.city }}</p>
+        <p><strong>Conférence :</strong> {{ t.conference }}</p>
+        <p><strong>Division :</strong> {{ t.division }}</p>
+    </div>
+</div>
+<h4>Joueurs membres de cette équipe :</h4>
+<div class="row">
+    {% for player in players %}
+    <div class="col-md-3 mb-3">
+        <a href="{{ url_for('player_detail', player_id=player.id) }}" class="text-decoration-none text-dark">
+            <div class="card border-primary shadow-sm">
+                <div class="card-body text-center">
+                    <h6>{{ player.first_name }} {{ player.last_name }}</h6>
+                </div>
+            </div>
+        </a>
+    </div>
+    {% else %}
+    <p>Aucun joueur trouvé pour cette équipe sur la page actuelle de l'API.</p>
+    {% endfor %}
+</div>
+{% endblock %}

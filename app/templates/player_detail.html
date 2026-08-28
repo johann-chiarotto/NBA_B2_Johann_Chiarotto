@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{{ url_for('players') }}" class="btn btn-secondary mb-3">&larr; Retour aux joueurs</a>
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <h2>Informations du joueur</h2>
+        <p><strong>Prénom :</strong> {{ p.first_name }}</p>
+        <p><strong>Nom :</strong> {{ p.last_name }}</p>
+        <p><strong>Position :</strong> {{ p.position }}</p>
+        <p><strong>Taille :</strong> {{ p.height }}</p>
+        <p><strong>Poids :</strong> {{ p.weight }}</p>
+        <p><strong>Numéro :</strong> {{ p.jersey_number }}</p>
+    </div>
+</div>
+<h4>Équipe de {{ p.first_name }} :</h4>
+{% if p.team %}
+<div class="row">
+    <div class="col-md-4">
+        <a href="{{ url_for('team_detail', team_id=p.team.id) }}" class="text-decoration-none text-dark">
+            <div class="card border-success shadow-sm">
+                <div class="card-body text-center">
+                    <h5>{{ p.team.full_name }}</h5>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
