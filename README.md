@@ -29,8 +29,8 @@ Avant de lancer le projet en local, assurez-vous d'avoir installé :
 
 1. **Cloner le dépôt :**
     ```bash
-    git clone <lien_de_ton_repo_github>
-    cd <nom_du_dossier>
+    git clone https://github.com/johann-chiarotto/NBA_B2_Johann_Chiarotto.git
+    cd NBA_B2_Johann_Chiarotto
     ```
 
 2. **Créer et activer un environnement virtuel**
